@@ -54,3 +54,5 @@ if __name__ == "__main__":
     print("Movimento desfeito:", movimento)
 
     print("Novo topo:", pilha.peek())
+    
+    
