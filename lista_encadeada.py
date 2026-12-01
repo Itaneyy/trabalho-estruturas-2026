@@ -1,82 +1,84 @@
-#parte itaney
-
-class No:
-    def __init__(self, dado, nome):
-        self.dado = dado
-        self.proximo = None
-        self.nome = nome
-
-    def __str__(self):
-        return f"{self.nome}: {self.dado}"
+#parte Itaney
+from entidades import No
 
 
 class ListaEncadeada:
     def __init__(self):
         self.cabeca = None
 
-    def adicionar_item(self, item: No):
-        item.proximo = None 
-        if self.isEmpty():
-            self.cabeca = item
-            return
-        aux = self.cabeca
-        while aux.proximo is not None:
-            aux = aux.proximo
-        aux.proximo = item
-
     def isEmpty(self) -> bool:
         return self.cabeca is None
 
-    def remover_item(self, nome_item) -> bool:
+    def adicionar_item(self, item) -> None:
+        novo_no = item if isinstance(item, No) else No(item)
+        novo_no.proximo = None
+
+        if self.isEmpty():
+            self.cabeca = novo_no
+            return
+
+        '''
+        Se o item já existir na lista, incrementa quantidade_item,
+        Se o jogador pega 3 Poções de Cura durante a exploração,
+        faz mais sentido ter um registro com
+          quantidade_item = 3 do que 3 nós separados com o mesmo nome.
+
+        '''
+        atual = self.cabeca
+        while atual is not None:
+            if atual.dado.nome == novo_no.dado.nome:
+                atual.dado.quantidade_item += novo_no.dado.quantidade_item
+                return
+            if atual.proximo is None:
+                break
+            atual = atual.proximo
+
+        atual.proximo = novo_no
+
+    def remover_item(self, nome_item: str) -> bool:
         if self.isEmpty():
             return False
 
-        if self.cabeca.nome == nome_item:
+
+        if self.cabeca.dado.nome == nome_item:
             self.cabeca = self.cabeca.proximo
             return True
 
-        atual = self.cabeca
-        while atual.proximo is not None:
-            if atual.proximo.nome == nome_item:
-                atual.proximo = atual.proximo.proximo
+        anterior = self.cabeca
+        atual = self.cabeca.proximo
+
+        while atual is not None:
+            if atual.dado.nome == nome_item:
+                anterior.proximo = atual.proximo
                 return True
+            anterior = atual
             atual = atual.proximo
 
         return False
 
-    def consultar_item(self, nome_item):
-        if self.isEmpty(): 
-            return None
-        aux = self.cabeca
-        while aux is not None:
-            if aux.nome == nome_item:
-                return aux
-            aux = aux.proximo
+    def consultar_item(self, nome_item: str):
+        atual = self.cabeca
+        while atual is not None:
+            if atual.dado.nome == nome_item:
+                return atual.dado
+            atual = atual.proximo
         return None
 
-    def listar_item(self):
+    def listar_itens(self) -> list[str]:
         itens = []
-        aux = self.cabeca
-        while aux is not None:
-            itens.append(str(aux))
-            aux = aux.proximo
-        return itens  
+        atual = self.cabeca
+        while atual is not None:
+            item = atual.dado
+            itens.append(
+                f"{item.nome} ({item.tipo}) x{item.quantidade_item} - {item.valor_pontos} pts"
+            )
+            atual = atual.proximo
+        return itens
 
-    def tamanho_lista(self) -> int:
-        tamanho = 0
-        aux = self.cabeca
-        while aux is not None:
-            tamanho += 1
-            aux = aux.proximo
-        return tamanho
-
-    def calcular_valor_total(self):
+    def calcular_valor_total(self) -> int | float:
         total = 0
         atual = self.cabeca
-
         while atual is not None:
-            total+= atual.dado.valor_pontos * atual.dado.quantidade
+            total += atual.dado.valor_pontos * atual.dado.quantidade_item
             atual = atual.proximo
-
         return total
-
