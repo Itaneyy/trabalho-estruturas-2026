@@ -1,17 +1,7 @@
 #Pesquisa
-
-def busca_sequencial_inventario(lista_encadeada, nome_item):
-
-    atual = lista_encadeada.cabeca
-
-    while atual is not None:
-
-        if atual.dado.nome.lower() == nome_item.lower():
-            return atual.dado
-
-        atual = atual.proximo
-
-    return None
+from lista_encadeada import ListaEncadeada 
+def busca_sequencial_inventario(lista_encadeada :ListaEncadeada, nome_item):
+   return lista_encadeada.consultar_item(nome_item)
 
 
 def busca_sequencial_jogador(vetor_partidas, nome_jogador):

@@ -59,10 +59,11 @@ class ListaEncadeada:
     def consultar_item(self, nome_item: str):
         atual = self.cabeca
         while atual is not None:
-            if atual.dado.nome == nome_item:
+            if atual.dado.nome.lower() == nome_item.lower():
                 return atual.dado
             atual = atual.proximo
         return None
+
 
     def listar_itens(self) -> list[str]:
         itens = []
