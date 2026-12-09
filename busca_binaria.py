@@ -1,5 +1,3 @@
-#parte itaney
-
 class AlgoritmosBusca:
     def _pontuacao(self, item):
         if isinstance(item, dict):

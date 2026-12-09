@@ -1,4 +1,4 @@
-# parte itaney
+
 class AlgoritmosOrdenacao:
     def _obter_pontuacao(self, registro):
         if isinstance(registro, dict):

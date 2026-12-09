@@ -1,4 +1,4 @@
-#parte Itaney
+
 from entidades import No
 
 
